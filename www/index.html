@@ -26,12 +26,12 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
   }
-  .title { font-weight: 800; font-size: 14px; color: #58a6ff; letter-spacing: 0.5px; }
+  .title { font-weight: 800; font-size: 13px; color: #58a6ff; letter-spacing: 0.4px; }
   .midi-select {
     background: #0d1117; color: #e6edf3; border: 1px solid #30363d;
-    border-radius: 6px; padding: 6px; font-size: 12px; max-width: 140px;
+    border-radius: 6px; padding: 6px 4px; font-size: 11px; max-width: 115px;
   }
   button {
     border: 1px solid #30363d;
@@ -45,10 +45,13 @@
     align-items: center;
     justify-content: center;
     text-align: center;
+    word-break: break-word;
   }
   button:active { transform: scale(0.96); }
-  .btn-connect { background: #1f6feb; border-color: #388bfd; color: #fff; padding: 8px 12px; font-size: 12px; }
+  .btn-connect { background: #1f6feb; border-color: #388bfd; color: #fff; padding: 8px 9px; font-size: 11px; }
   .btn-connect.connected { background: #238636; border-color: #2ea043; }
+  .btn-edit { background: #30363d; border-color: #484f58; color: #e6edf3; padding: 8px 9px; font-size: 11px; }
+  .btn-edit.active { background: #d29922; border-color: #e3b341; color: #0d1117; box-shadow: 0 0 10px rgba(210,153,34,0.5); }
 
   .grid-pitch { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-top: 6px; }
   .grid-pitch button { padding: 10px 2px; font-size: 12px; }
@@ -76,17 +79,59 @@
   .page-tabs button.active { background: #30363d; border-color: #8b949e; color: #fff; }
 
   .grid-sounds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-  .grid-sounds button { padding: 12px 3px; font-size: 11px; line-height: 1.2; min-height: 44px; }
-  .grid-sounds button.active { background: #2ea043; border-color: #56d364; color: #fff; }
+  .grid-sounds button { padding: 10px 3px; font-size: 11px; line-height: 1.2; min-height: 46px; }
+  .grid-sounds button.active { box-shadow: inset 0 0 0 2px #ffffff, 0 0 10px rgba(255,255,255,0.45); }
+
+  /* BOJE TIPKI */
+  .c-default { background: #21262d; border-color: #30363d; color: #e6edf3; }
+  .c-green   { background: #1a472a; border-color: #2ea043; color: #ffffff; }
+  .c-blue    { background: #15355e; border-color: #388bfd; color: #ffffff; }
+  .c-yellow  { background: #6e520a; border-color: #d29922; color: #ffffff; }
+  .c-red     { background: #631c1b; border-color: #f85149; color: #ffffff; }
+  .c-purple  { background: #3b2363; border-color: #a371f7; color: #ffffff; }
+
+  /* VELIČINE TEKSTA */
+  .sz-s { font-size: 10px !important; }
+  .sz-m { font-size: 12px !important; }
+  .sz-l { font-size: 14px !important; }
+
+  /* MODALNI PROZOR ZA UREĐIVANJE TIPKE */
+  .modal-bg {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+    align-items: center; justify-content: center; z-index: 999; padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-box {
+    background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+    padding: 16px; width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .modal-title { font-size: 15px; font-weight: 800; color: #58a6ff; }
+  .modal-input {
+    width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #30363d;
+    background: #0d1117; color: #fff; font-size: 15px; font-weight: 700;
+    user-select: text;
+  }
+  .color-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .color-opt { height: 36px; border-radius: 8px; border: 2px solid transparent; }
+  .color-opt.selected { border-color: #fff; transform: scale(1.06); }
+  .size-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .size-opt { padding: 10px; font-size: 13px; }
+  .size-opt.selected { background: #1f6feb; border-color: #58a6ff; }
+  .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+  .modal-actions button { padding: 12px; font-size: 14px; }
+  .btn-save { background: #238636; border-color: #2ea043; color: #fff; }
+  .backup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border-top: 1px solid #30363d; padding-top: 10px; }
+  .backup-row button { padding: 8px; font-size: 11px; background: #0d1117; }
 </style>
 </head>
 <body>
 
   <div class="panel">
     <div class="top-bar">
-      <div class="title">L&M REMOTE TOUCH</div>
-      <select id="midiOutSelect" class="midi-select"><option>Nema MIDI porta</option></select>
-      <button id="btnConnect" class="btn-connect" onclick="initMIDI()">POVEŽI MIDI</button>
+      <div class="title">L&M TOUCH</div>
+      <select id="midiOutSelect" class="midi-select"><option>Nema MIDI</option></select>
+      <button id="btnEditMode" class="btn-edit" onclick="toggleEditMode()">EDIT</button>
+      <button id="btnConnect" class="btn-connect" onclick="initMIDI()">MIDI</button>
     </div>
     <div class="grid-pitch">
       <button onclick="sendCC(27); shiftTrans(-1)">TR -1</button>
@@ -129,11 +174,46 @@
     <div class="grid-sounds" id="soundContainer"></div>
   </div>
 
+  <!-- MODALNI PROZOR ZA UREĐIVANJE TIPKE -->
+  <div id="editModal" class="modal-bg">
+    <div class="modal-box">
+      <div id="modalHeader" class="modal-title">Uredi tipku</div>
+      <input id="editNameInput" class="modal-input" type="text" maxlength="22" placeholder="Naziv zvuka...">
+      <div style="font-size:12px; color:#8b949e;">Boja tipke:</div>
+      <div class="color-row" id="colorPicker">
+        <button class="color-opt c-default" data-c="c-default" onclick="pickColor('c-default')"></button>
+        <button class="color-opt c-green" data-c="c-green" onclick="pickColor('c-green')"></button>
+        <button class="color-opt c-blue" data-c="c-blue" onclick="pickColor('c-blue')"></button>
+        <button class="color-opt c-yellow" data-c="c-yellow" onclick="pickColor('c-yellow')"></button>
+        <button class="color-opt c-red" data-c="c-red" onclick="pickColor('c-red')"></button>
+        <button class="color-opt c-purple" data-c="c-purple" onclick="pickColor('c-purple')"></button>
+      </div>
+      <div style="font-size:12px; color:#8b949e;">Veličina slova:</div>
+      <div class="size-row">
+        <button id="szBtn-s" class="size-opt" onclick="pickSize('sz-s')">Mala</button>
+        <button id="szBtn-m" class="size-opt" onclick="pickSize('sz-m')">Srednja</button>
+        <button id="szBtn-l" class="size-opt" onclick="pickSize('sz-l')">Velika</button>
+      </div>
+      <div class="modal-actions">
+        <button onclick="closeEditModal()">Odustani</button>
+        <button class="btn-save" onclick="saveButtonEdit()">SPREMI</button>
+      </div>
+      <div class="backup-row">
+        <button onclick="exportBackup()">KOPIRAJ BACKUP</button>
+        <button onclick="importBackup()">VRATI BACKUP</button>
+      </div>
+    </div>
+  </div>
+
 <script>
   let midiAccess = null;
   let midiOutput = null;
+  let editMode = false;
+  let editingGlobalIdx = 0;
+  let tempColor = "c-default";
+  let tempSize = "sz-m";
 
-  const customNames = {
+  const defaultNames = {
     0: "A001 KLARINET",
     1: "A002 SAX",
     2: "A003 HARMONIKA",
@@ -143,6 +223,12 @@
     130: "B003 STRINGS",
     131: "B004 LEAD 1"
   };
+
+  let savedButtons = {};
+  try {
+    const raw = localStorage.getItem("lm_remote_buttons_v1");
+    if (raw) savedButtons = JSON.parse(raw);
+  } catch (e) {}
 
   let state = {
     terce: false,
@@ -173,17 +259,12 @@
 
   async function initMIDI() {
     try {
-      if (!navigator.requestMIDIAccess) {
-        alert("USB MIDI nije dostupan na ovom uređaju.");
-        return;
-      }
+      if (!navigator.requestMIDIAccess) return;
       midiAccess = await navigator.requestMIDIAccess();
       updatePortList();
       midiAccess.onstatechange = updatePortList;
       requestWakeLock();
-    } catch (err) {
-      alert("Greška pri spajanju MIDI-ja: " + err);
-    }
+    } catch (err) {}
   }
 
   function updatePortList() {
@@ -193,9 +274,9 @@
     const outputs = Array.from(midiAccess.outputs.values());
     if (outputs.length === 0) {
       const opt = document.createElement("option");
-      opt.textContent = "Nema MIDI porta";
+      opt.textContent = "Nema MIDI";
       select.appendChild(opt);
-      btn.textContent = "POVEŽI MIDI";
+      btn.textContent = "MIDI";
       btn.classList.remove("connected");
       midiOutput = null;
       return;
@@ -203,7 +284,7 @@
     outputs.forEach((out, i) => {
       const opt = document.createElement("option");
       opt.value = out.id;
-      opt.textContent = out.name || ("MIDI Out " + (i + 1));
+      opt.textContent = out.name || ("MIDI " + (i + 1));
       select.appendChild(opt);
     });
     midiOutput = outputs[0];
@@ -220,6 +301,82 @@
 
   function sendPC(channel, prog) {
     if (midiOutput) midiOutput.send([0xC0 + channel, prog]);
+  }
+
+  function toggleEditMode() {
+    editMode = !editMode;
+    const btn = document.getElementById("btnEditMode");
+    btn.classList.toggle("active", editMode);
+    btn.textContent = editMode ? "EDIT: ON" : "EDIT";
+  }
+
+  function openEditModal(globalIdx) {
+    editingGlobalIdx = globalIdx;
+    const bankLabel = globalIdx < 128 ? ("BANK A - " + (globalIdx + 1)) : ("BANK B - " + (globalIdx - 127));
+    document.getElementById("modalHeader").textContent = "Uredi tipku (" + bankLabel + ")";
+    const existing = savedButtons[globalIdx] || {};
+    const fallback = defaultNames[globalIdx] || ((globalIdx < 128 ? "A-" : "B-") + ((globalIdx % 128) + 1));
+    document.getElementById("editNameInput").value = existing.name || fallback;
+    pickColor(existing.color || "c-default");
+    pickSize(existing.size || "sz-m");
+    document.getElementById("editModal").classList.add("open");
+  }
+
+  function closeEditModal() {
+    document.getElementById("editModal").classList.remove("open");
+  }
+
+  function pickColor(c) {
+    tempColor = c;
+    document.querySelectorAll(".color-opt").forEach(el => {
+      el.classList.toggle("selected", el.dataset.c === c);
+    });
+  }
+
+  function pickSize(sz) {
+    tempSize = sz;
+    document.getElementById("szBtn-s").classList.toggle("selected", sz === "sz-s");
+    document.getElementById("szBtn-m").classList.toggle("selected", sz === "sz-m");
+    document.getElementById("szBtn-l").classList.toggle("selected", sz === "sz-l");
+  }
+
+  function saveButtonEdit() {
+    const val = document.getElementById("editNameInput").value.trim();
+    savedButtons[editingGlobalIdx] = {
+      name: val || ("TIPKA " + (editingGlobalIdx + 1)),
+      color: tempColor,
+      size: tempSize
+    };
+    try {
+      localStorage.setItem("lm_remote_buttons_v1", JSON.stringify(savedButtons));
+    } catch (e) {}
+    closeEditModal();
+    renderSounds();
+  }
+
+  function exportBackup() {
+    const data = JSON.stringify(savedButtons);
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(data);
+      alert("Backup kopiran! Zalijepite ga u bilješke na mobitelu da ga sačuvate.");
+    } else {
+      prompt("Kopirajte ovaj tekst:", data);
+    }
+  }
+
+  function importBackup() {
+    const txt = prompt("Zalijepite tekst svog starog Backupa:");
+    if (!txt) return;
+    try {
+      const parsed = JSON.parse(txt);
+      savedButtons = parsed;
+      localStorage.setItem("lm_remote_buttons_v1", JSON.stringify(savedButtons));
+      closeEditModal();
+      renderSounds();
+      alert("Backup uspješno vraćen!");
+    } catch (e) {
+      alert("Neispravan tekst backupa.");
+    }
   }
 
   function toggleTerce() {
@@ -313,10 +470,19 @@
       const prog = state.page * 32 + i;
       const globalIdx = state.bank * 128 + prog;
       const btn = document.createElement("button");
-      const defaultLabel = (state.bank === 0 ? "A-" : "B-") + (prog + 1);
-      btn.textContent = customNames[globalIdx] || defaultLabel;
+      const custom = savedButtons[globalIdx];
+      const defaultLabel = defaultNames[globalIdx] || ((state.bank === 0 ? "A-" : "B-") + (prog + 1));
+
+      btn.textContent = custom ? custom.name : defaultLabel;
+      btn.classList.add(custom ? custom.color : "c-default");
+      btn.classList.add(custom ? custom.size : "sz-m");
+
       if (state.activeSound === globalIdx) btn.classList.add("active");
       btn.onclick = () => {
+        if (editMode) {
+          openEditModal(globalIdx);
+          return;
+        }
         state.activeSound = globalIdx;
         sendPC(state.bank, prog);
         renderSounds();
