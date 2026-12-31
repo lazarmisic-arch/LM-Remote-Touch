@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>L&M Remote Touch</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: #0d1117;
+    color: #e6edf3;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 8px;
+    gap: 8px;
+  }
+  .panel {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    padding: 8px;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .title { font-weight: 800; font-size: 14px; color: #58a6ff; letter-spacing: 0.5px; }
+  .midi-select {
+    background: #0d1117; color: #e6edf3; border: 1px solid #30363d;
+    border-radius: 6px; padding: 6px; font-size: 12px; max-width: 140px;
+  }
+  button {
+    border: 1px solid #30363d;
+    background: #21262d;
+    color: #e6edf3;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.05s, background 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  button:active { transform: scale(0.96); }
+  .btn-connect { background: #1f6feb; border-color: #388bfd; color: #fff; padding: 8px 12px; font-size: 12px; }
+  .btn-connect.connected { background: #238636; border-color: #2ea043; }
+
+  .grid-pitch { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-top: 6px; }
+  .grid-pitch button { padding: 10px 2px; font-size: 12px; }
+
+  .grid-main { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 6px; }
+  .grid-main button { padding: 14px 4px; font-size: 14px; }
+  .btn-terce.active { background: #da3633; border-color: #f85149; color: #fff; box-shadow: 0 0 12px rgba(248,81,73,0.5); }
+  .btn-smjer.active { background: #1f6feb; border-color: #58a6ff; color: #fff; }
+  .btn-dual.active  { background: #d29922; border-color: #e3b341; color: #0d1117; }
+
+  .grid-scales { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
+  .grid-scales button { padding: 12px 4px; font-size: 13px; }
+  .grid-scales button.active { background: #238636; border-color: #3fb950; color: #fff; }
+
+  .grid-tons { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 6px; }
+  .grid-tons button { padding: 14px 2px; font-size: 16px; }
+  .grid-tons button.active { background: #1f6feb; border-color: #58a6ff; color: #fff; box-shadow: 0 0 10px rgba(56,139,253,0.4); }
+
+  .bank-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+  .bank-tabs button { padding: 10px; font-size: 13px; }
+  .bank-tabs button.active { background: #8957e5; border-color: #a371f7; color: #fff; }
+
+  .page-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 6px; }
+  .page-tabs button { padding: 8px 2px; font-size: 11px; }
+  .page-tabs button.active { background: #30363d; border-color: #8b949e; color: #fff; }
+
+  .grid-sounds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .grid-sounds button { padding: 12px 3px; font-size: 11px; line-height: 1.2; min-height: 44px; }
+  .grid-sounds button.active { background: #2ea043; border-color: #56d364; color: #fff; }
+</style>
+</head>
+<body>
+
+  <div class="panel">
+    <div class="top-bar">
+      <div class="title">L&M REMOTE TOUCH</div>
+      <select id="midiOutSelect" class="midi-select"><option>Nema MIDI porta</option></select>
+      <button id="btnConnect" class="btn-connect" onclick="initMIDI()">POVEŽI MIDI</button>
+    </div>
+    <div class="grid-pitch">
+      <button onclick="sendCC(27); shiftTrans(-1)">TR -1</button>
+      <button id="btnTrReset" onclick="sendCC(29); resetTrans()">TR: 0</button>
+      <button onclick="sendCC(28); shiftTrans(1)">TR +1</button>
+      <button id="btnOctDown" onclick="sendCC(42); toggleOct(-1)">OCT -</button>
+      <button id="btnOctUp" onclick="sendCC(43); toggleOct(1)">OCT +</button>
+      <button id="btnVol" onclick="sendCC(44); cycleVol()">VOL:100%</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="grid-main">
+      <button id="btnTerce" class="btn-terce" onclick="toggleTerce()">TERCE: OFF</button>
+      <button id="btnSmjer" class="btn-smjer" onclick="toggleSmjer()">NISKE</button>
+      <button id="btnDual" class="btn-dual" onclick="toggleDual()">SINGLE</button>
+    </div>
+
+    <div class="grid-scales">
+      <button id="sc0" class="active" onclick="setScale(0)">DUR</button>
+      <button id="sc1" onclick="setScale(1)">P.MOL</button>
+      <button id="sc2" onclick="setScale(2)">H.MOL</button>
+      <button id="sc3" onclick="setScale(3)">ORIJ</button>
+    </div>
+
+    <div class="grid-tons" id="tonContainer"></div>
+  </div>
+
+  <div class="panel" style="flex:1;">
+    <div class="bank-tabs">
+      <button id="tabBankA" class="active" onclick="setBank(0)">BANK A (Ch 1)</button>
+      <button id="tabBankB" onclick="setBank(1)">BANK B (Ch 2)</button>
+    </div>
+    <div class="page-tabs">
+      <button id="pg0" class="active" onclick="setPage(0)">001 - 032</button>
+      <button id="pg1" onclick="setPage(1)">033 - 064</button>
+      <button id="pg2" onclick="setPage(2)">065 - 096</button>
+      <button id="pg3" onclick="setPage(3)">097 - 128</button>
+    </div>
+    <div class="grid-sounds" id="soundContainer"></div>
+  </div>
+
+<script>
+  let midiAccess = null;
+  let midiOutput = null;
+
+  const customNames = {
+    0: "A001 KLARINET",
+    1: "A002 SAX",
+    2: "A003 HARMONIKA",
+    3: "A004 VIOLINA",
+    128: "B001 KLAVIR",
+    129: "B002 DX PIANO",
+    130: "B003 STRINGS",
+    131: "B004 LEAD 1"
+  };
+
+  let state = {
+    terce: false,
+    smjer: false,
+    dual: false,
+    scale: 0,
+    ton: 0,
+    trans: 0,
+    oct: 0,
+    volIdx: 0,
+    bank: 0,
+    page: 0,
+    activeSound: 0
+  };
+
+  const vols = [100, 85, 70, 55];
+  const tonNames = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "B", "H"];
+
+  const tonContainer = document.getElementById("tonContainer");
+  tonNames.forEach((name, idx) => {
+    const btn = document.createElement("button");
+    btn.id = "ton" + idx;
+    btn.textContent = name;
+    if (idx === 0) btn.classList.add("active");
+    btn.onclick = () => setTon(idx);
+    tonContainer.appendChild(btn);
+  });
+
+  async function initMIDI() {
+    try {
+      if (!navigator.requestMIDIAccess) {
+        alert("USB MIDI nije dostupan na ovom uređaju.");
+        return;
+      }
+      midiAccess = await navigator.requestMIDIAccess();
+      updatePortList();
+      midiAccess.onstatechange = updatePortList;
+      requestWakeLock();
+    } catch (err) {
+      alert("Greška pri spajanju MIDI-ja: " + err);
+    }
+  }
+
+  function updatePortList() {
+    const select = document.getElementById("midiOutSelect");
+    const btn = document.getElementById("btnConnect");
+    select.innerHTML = "";
+    const outputs = Array.from(midiAccess.outputs.values());
+    if (outputs.length === 0) {
+      const opt = document.createElement("option");
+      opt.textContent = "Nema MIDI porta";
+      select.appendChild(opt);
+      btn.textContent = "POVEŽI MIDI";
+      btn.classList.remove("connected");
+      midiOutput = null;
+      return;
+    }
+    outputs.forEach((out, i) => {
+      const opt = document.createElement("option");
+      opt.value = out.id;
+      opt.textContent = out.name || ("MIDI Out " + (i + 1));
+      select.appendChild(opt);
+    });
+    midiOutput = outputs[0];
+    select.onchange = () => {
+      midiOutput = midiAccess.outputs.get(select.value);
+    };
+    btn.textContent = "SPOJENO";
+    btn.classList.add("connected");
+  }
+
+  function sendCC(ccNum, val = 127) {
+    if (midiOutput) midiOutput.send([0xB0, ccNum, val]);
+  }
+
+  function sendPC(channel, prog) {
+    if (midiOutput) midiOutput.send([0xC0 + channel, prog]);
+  }
+
+  function toggleTerce() {
+    state.terce = !state.terce;
+    sendCC(20);
+    const btn = document.getElementById("btnTerce");
+    btn.textContent = state.terce ? "TERCE: ON" : "TERCE: OFF";
+    btn.classList.toggle("active", state.terce);
+  }
+
+  function toggleSmjer() {
+    state.smjer = !state.smjer;
+    sendCC(21);
+    const btn = document.getElementById("btnSmjer");
+    btn.textContent = state.smjer ? "VISOKE" : "NISKE";
+    btn.classList.toggle("active", state.smjer);
+    updateScaleLabels();
+  }
+
+  function updateScaleLabels() {
+    const labels = state.smjer ? ["DUR +", "RV +", "MOL +", "HMOL+"] : ["DUR", "P.MOL", "H.MOL", "ORIJ"];
+    for (let i = 0; i < 4; i++) document.getElementById("sc" + i).textContent = labels[i];
+  }
+
+  function toggleDual() {
+    state.dual = !state.dual;
+    sendCC(26);
+    const btn = document.getElementById("btnDual");
+    btn.textContent = state.dual ? "DUAL: A+B" : "SINGLE";
+    btn.classList.toggle("active", state.dual);
+  }
+
+  function setScale(idx) {
+    state.scale = idx;
+    sendCC(22 + idx);
+    for (let i = 0; i < 4; i++) document.getElementById("sc" + i).classList.toggle("active", i === idx);
+  }
+
+  function setTon(idx) {
+    state.ton = idx;
+    sendCC(30 + idx);
+    for (let i = 0; i < 12; i++) document.getElementById("ton" + i).classList.toggle("active", i === idx);
+  }
+
+  function shiftTrans(delta) {
+    state.trans = Math.max(-12, Math.min(12, state.trans + delta));
+    updatePitchUI();
+  }
+
+  function resetTrans() {
+    state.trans = 0;
+    state.oct = 0;
+    updatePitchUI();
+  }
+
+  function toggleOct(dir) {
+    state.oct = (state.oct === dir) ? 0 : dir;
+    updatePitchUI();
+  }
+
+  function updatePitchUI() {
+    const trBtn = document.getElementById("btnTrReset");
+    trBtn.textContent = state.trans > 0 ? ("TR:+" + state.trans) : ("TR:" + state.trans);
+    trBtn.style.background = state.trans !== 0 ? "#1f6feb" : "#21262d";
+    document.getElementById("btnOctDown").style.background = state.oct === -1 ? "#1f6feb" : "#21262d";
+    document.getElementById("btnOctUp").style.background = state.oct === 1 ? "#1f6feb" : "#21262d";
+  }
+
+  function cycleVol() {
+    state.volIdx = (state.volIdx + 1) % 4;
+    document.getElementById("btnVol").textContent = "VOL:" + vols[state.volIdx] + "%";
+  }
+
+  function setBank(b) {
+    state.bank = b;
+    document.getElementById("tabBankA").classList.toggle("active", b === 0);
+    document.getElementById("tabBankB").classList.toggle("active", b === 1);
+    renderSounds();
+  }
+
+  function setPage(p) {
+    state.page = p;
+    for (let i = 0; i < 4; i++) document.getElementById("pg" + i).classList.toggle("active", i === p);
+    renderSounds();
+  }
+
+  function renderSounds() {
+    const container = document.getElementById("soundContainer");
+    container.innerHTML = "";
+    for (let i = 0; i < 32; i++) {
+      const prog = state.page * 32 + i;
+      const globalIdx = state.bank * 128 + prog;
+      const btn = document.createElement("button");
+      const defaultLabel = (state.bank === 0 ? "A-" : "B-") + (prog + 1);
+      btn.textContent = customNames[globalIdx] || defaultLabel;
+      if (state.activeSound === globalIdx) btn.classList.add("active");
+      btn.onclick = () => {
+        state.activeSound = globalIdx;
+        sendPC(state.bank, prog);
+        renderSounds();
+      };
+      container.appendChild(btn);
+    }
+  }
+
+  async function requestWakeLock() {
+    try {
+      if ('wakeLock' in navigator) await navigator.wakeLock.request('screen');
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') requestWakeLock();
+  });
+
+  window.addEventListener('load', () => {
+    setTimeout(initMIDI, 600);
+  });
+
+  renderSounds();
+</script>
+</body>
+</html>
