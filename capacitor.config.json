@@ -1,0 +1,8 @@
+{
+  "appId": "com.lm.remotetouch",
+  "appName": "L&M Remote Touch",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
