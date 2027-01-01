@@ -13,14 +13,14 @@
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    padding: 8px;
-    gap: 8px;
+    padding: 6px;
+    gap: 6px;
   }
   .panel {
     background: #161b22;
     border: 1px solid #30363d;
     border-radius: 10px;
-    padding: 8px;
+    padding: 6px;
   }
   .top-bar {
     display: flex;
@@ -28,19 +28,48 @@
     align-items: center;
     gap: 4px;
   }
-  .title { font-weight: 800; font-size: 13px; color: #58a6ff; letter-spacing: 0.4px; }
+  .brand-wrap {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+    min-width: 0;
+  }
+  .title {
+    font-weight: 800;
+    font-size: 12px;
+    color: #58a6ff;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .subtitle {
+    font-size: 9px;
+    font-weight: 600;
+    color: #6e7681;
+    letter-spacing: 0.5px;
+    margin-top: 1px;
+  }
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
   .midi-select {
-    background: #0d1117; color: #e6edf3; border: 1px solid #30363d;
-    border-radius: 6px; padding: 6px 4px; font-size: 11px; max-width: 115px;
+    background: #0d1117;
+    color: #e6edf3;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    padding: 4px 3px;
+    font-size: 10px;
+    max-width: 96px;
   }
   button {
     border: 1px solid #30363d;
     background: #21262d;
     color: #e6edf3;
-    border-radius: 8px;
+    border-radius: 7px;
     font-weight: 700;
     cursor: pointer;
-    transition: transform 0.05s, background 0.1s;
+    transition: transform 0.05s, background 0.1s, box-shadow 0.1s;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -48,39 +77,191 @@
     word-break: break-word;
   }
   button:active { transform: scale(0.96); }
-  .btn-connect { background: #1f6feb; border-color: #388bfd; color: #fff; padding: 8px 9px; font-size: 11px; }
+
+  /* KOMPAKTNE GORNJE TIPKE */
+  .btn-panic {
+    background: #21262d;
+    border-color: #484f58;
+    color: #f85149;
+    padding: 5px 6px;
+    font-size: 9px;
+    letter-spacing: 0.3px;
+  }
+  .btn-panic:active { background: #da3633; color: #fff; }
+  .btn-connect {
+    background: #1f6feb;
+    border-color: #388bfd;
+    color: #fff;
+    padding: 5px 7px;
+    font-size: 10px;
+  }
   .btn-connect.connected { background: #238636; border-color: #2ea043; }
-  .btn-edit { background: #30363d; border-color: #484f58; color: #e6edf3; padding: 8px 9px; font-size: 11px; }
-  .btn-edit.active { background: #d29922; border-color: #e3b341; color: #0d1117; box-shadow: 0 0 10px rgba(210,153,34,0.5); }
+  .btn-edit {
+    background: #30363d;
+    border-color: #484f58;
+    color: #e6edf3;
+    padding: 4px 7px;
+    font-size: 14px;
+    line-height: 1;
+  }
+  .btn-edit.active {
+    background: #d29922;
+    border-color: #e3b341;
+    color: #0d1117;
+    box-shadow: 0 0 8px rgba(210,153,34,0.5);
+  }
 
-  .grid-pitch { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-top: 6px; }
-  .grid-pitch button { padding: 10px 2px; font-size: 12px; }
+  /* KOMPAKTNA POMOĆNA TRAKA: TR, OCT, VOL, SPLIT */
+  .grid-pitch {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-top: 5px;
+  }
+  .grid-pitch button {
+    padding: 6px 1px;
+    font-size: 10px;
+  }
+  .btn-split.active {
+    background: #8957e5;
+    border-color: #a371f7;
+    color: #fff;
+    box-shadow: 0 0 8px rgba(163,113,247,0.45);
+  }
 
-  .grid-main { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 6px; }
-  .grid-main button { padding: 14px 4px; font-size: 14px; }
-  .btn-terce.active { background: #da3633; border-color: #f85149; color: #fff; box-shadow: 0 0 12px rgba(248,81,73,0.5); }
-  .btn-smjer.active { background: #1f6feb; border-color: #58a6ff; color: #fff; }
-  .btn-dual.active  { background: #d29922; border-color: #e3b341; color: #0d1117; }
+  /* PRIMARNE TIPKE: TERCE I MODOVI */
+  .grid-main {
+    display: grid;
+    grid-template-columns: 1.35fr 0.95fr 1.25fr;
+    gap: 6px;
+  }
+  .grid-main button {
+    padding: 15px 4px;
+    font-size: 14px;
+  }
+  .btn-terce.active {
+    background: #da3633;
+    border-color: #f85149;
+    color: #fff;
+    box-shadow: 0 0 12px rgba(248,81,73,0.5);
+  }
+  .btn-smjer.active {
+    background: #1f6feb;
+    border-color: #58a6ff;
+    color: #fff;
+  }
+  .btn-dual.mode-dual {
+    background: #d29922;
+    border-color: #e3b341;
+    color: #0d1117;
+  }
+  .btn-dual.mode-split {
+    background: #8957e5;
+    border-color: #a371f7;
+    color: #ffffff;
+  }
 
-  .grid-scales { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
-  .grid-scales button { padding: 12px 4px; font-size: 13px; }
-  .grid-scales button.active { background: #238636; border-color: #3fb950; color: #fff; }
+  /* KOMPAKTNE LJESTVICE */
+  .grid-scales {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-top: 5px;
+  }
+  .grid-scales button {
+    padding: 8px 2px;
+    font-size: 11px;
+  }
+  .grid-scales button.active {
+    background: #238636;
+    border-color: #3fb950;
+    color: #fff;
+  }
 
-  .grid-tons { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 6px; }
-  .grid-tons button { padding: 14px 2px; font-size: 16px; }
-  .grid-tons button.active { background: #1f6feb; border-color: #58a6ff; color: #fff; box-shadow: 0 0 10px rgba(56,139,253,0.4); }
+  /* CRNO-BIJELE TIPKE ZA TONALITETE (KLAVIRSKI STIL) */
+  .grid-tons {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .grid-tons button {
+    padding: 12px 2px;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .grid-tons button.key-white {
+    background: #f0f6fc;
+    border-color: #8b949e;
+    color: #0d1117;
+  }
+  .grid-tons button.key-black {
+    background: #12161c;
+    border-color: #484f58;
+    color: #f0f6fc;
+  }
+  .grid-tons button.active {
+    background: #1f6feb !important;
+    border-color: #79c0ff !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 10px rgba(56,139,253,0.65);
+  }
 
-  .bank-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
-  .bank-tabs button { padding: 10px; font-size: 13px; }
-  .bank-tabs button.active { background: #8957e5; border-color: #a371f7; color: #fff; }
+  /* KOMPAKTNI TABOVI BANKE I STRANICA */
+  .bank-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+  .bank-tabs button {
+    padding: 7px;
+    font-size: 12px;
+  }
+  .bank-tabs button.active {
+    background: #8957e5;
+    border-color: #a371f7;
+    color: #fff;
+  }
 
-  .page-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 6px; }
-  .page-tabs button { padding: 8px 2px; font-size: 11px; }
-  .page-tabs button.active { background: #30363d; border-color: #8b949e; color: #fff; }
+  .page-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin-bottom: 5px;
+  }
+  .page-tabs button {
+    padding: 6px 2px;
+    font-size: 10px;
+  }
+  .page-tabs button.active {
+    background: #30363d;
+    border-color: #8b949e;
+    color: #fff;
+  }
 
-  .grid-sounds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-  .grid-sounds button { padding: 10px 3px; font-size: 11px; line-height: 1.2; min-height: 46px; }
-  .grid-sounds button.active { box-shadow: inset 0 0 0 2px #ffffff, 0 0 10px rgba(255,255,255,0.45); }
+  /* PRIMARNE TIPKE ZVUKOVA / BOJA (VIŠE PROSTORA) */
+  .sounds-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .grid-sounds {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    gap: 5px;
+  }
+  .grid-sounds button {
+    padding: 8px 3px;
+    font-size: 11px;
+    line-height: 1.15;
+    min-height: 48px;
+  }
+  .grid-sounds button.active {
+    box-shadow: inset 0 0 0 2px #ffffff, 0 0 10px rgba(255,255,255,0.45);
+  }
 
   /* BOJE TIPKI */
   .c-default { background: #21262d; border-color: #30363d; color: #e6edf3; }
@@ -105,7 +286,28 @@
     background: #161b22; border: 1px solid #30363d; border-radius: 12px;
     padding: 16px; width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 12px;
   }
+  .modal-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
   .modal-title { font-size: 15px; font-weight: 800; color: #58a6ff; }
+  .mem-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #21262d;
+    border: 1px solid #30363d;
+    color: #6e7681;
+    white-space: nowrap;
+  }
+  .mem-badge.saved {
+    background: rgba(210, 153, 34, 0.18);
+    border-color: #e3b341;
+    color: #e3b341;
+  }
   .modal-input {
     width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #30363d;
     background: #0d1117; color: #fff; font-size: 15px; font-weight: 700;
@@ -120,6 +322,13 @@
   .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
   .modal-actions button { padding: 12px; font-size: 14px; }
   .btn-save { background: #238636; border-color: #2ea043; color: #fff; }
+  .btn-clear-mem {
+    background: #21262d;
+    border-color: #484f58;
+    color: #f85149;
+    padding: 8px;
+    font-size: 11px;
+  }
   .backup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border-top: 1px solid #30363d; padding-top: 10px; }
   .backup-row button { padding: 8px; font-size: 11px; background: #0d1117; }
 </style>
@@ -128,10 +337,16 @@
 
   <div class="panel">
     <div class="top-bar">
-      <div class="title">L&M TOUCH</div>
-      <select id="midiOutSelect" class="midi-select"><option>Nema MIDI</option></select>
-      <button id="btnEditMode" class="btn-edit" onclick="toggleEditMode()">EDIT</button>
-      <button id="btnConnect" class="btn-connect" onclick="initMIDI()">MIDI</button>
+      <div class="brand-wrap">
+        <div class="title">L&M Remote Touch</div>
+        <div class="subtitle">Laky</div>
+      </div>
+      <div class="top-controls">
+        <select id="midiOutSelect" class="midi-select"><option>Nema MIDI</option></select>
+        <button id="btnPanic" class="btn-panic" onclick="sendPanic()" title="All Notes Off (CC 123)">PANIC</button>
+        <button id="btnEditMode" class="btn-edit" onclick="toggleEditMode()" title="Uredi tipke">⚙</button>
+        <button id="btnConnect" class="btn-connect" onclick="initMIDI()">MIDI</button>
+      </div>
     </div>
     <div class="grid-pitch">
       <button onclick="sendCC(27); shiftTrans(-1)">TR -1</button>
@@ -140,6 +355,7 @@
       <button id="btnOctDown" onclick="sendCC(42); toggleOct(-1)">OCT -</button>
       <button id="btnOctUp" onclick="sendCC(43); toggleOct(1)">OCT +</button>
       <button id="btnVol" onclick="sendCC(44); cycleVol()">VOL:100%</button>
+      <button id="btnSplit" class="btn-split" onclick="toggleSplit()">SPLIT</button>
     </div>
   </div>
 
@@ -147,7 +363,7 @@
     <div class="grid-main">
       <button id="btnTerce" class="btn-terce" onclick="toggleTerce()">TERCE: OFF</button>
       <button id="btnSmjer" class="btn-smjer" onclick="toggleSmjer()">NISKE</button>
-      <button id="btnDual" class="btn-dual" onclick="toggleDual()">SINGLE</button>
+      <button id="btnDual" class="btn-dual" onclick="cycleMode()">SINGLE</button>
     </div>
 
     <div class="grid-scales">
@@ -160,7 +376,7 @@
     <div class="grid-tons" id="tonContainer"></div>
   </div>
 
-  <div class="panel" style="flex:1;">
+  <div class="panel sounds-panel">
     <div class="bank-tabs">
       <button id="tabBankA" class="active" onclick="setBank(0)">BANK A (Ch 1)</button>
       <button id="tabBankB" onclick="setBank(1)">BANK B (Ch 2)</button>
@@ -177,7 +393,10 @@
   <!-- MODALNI PROZOR ZA UREĐIVANJE TIPKE -->
   <div id="editModal" class="modal-bg">
     <div class="modal-box">
-      <div id="modalHeader" class="modal-title">Uredi tipku</div>
+      <div class="modal-header-row">
+        <div id="modalHeader" class="modal-title">Uredi tipku</div>
+        <div id="memBadge" class="mem-badge">★ MEM</div>
+      </div>
       <input id="editNameInput" class="modal-input" type="text" maxlength="22" placeholder="Naziv zvuka...">
       <div style="font-size:12px; color:#8b949e;">Boja tipke:</div>
       <div class="color-row" id="colorPicker">
@@ -198,6 +417,7 @@
         <button onclick="closeEditModal()">Odustani</button>
         <button class="btn-save" onclick="saveButtonEdit()">SPREMI</button>
       </div>
+      <button id="btnClearMem" class="btn-clear-mem" onclick="clearButtonEdit()">Obriši memoriju ove tipke</button>
       <div class="backup-row">
         <button onclick="exportBackup()">KOPIRAJ BACKUP</button>
         <button onclick="importBackup()">VRATI BACKUP</button>
@@ -233,7 +453,8 @@
   let state = {
     terce: false,
     smjer: false,
-    dual: false,
+    modeIdx: 0, // 0: SINGLE, 1: DUAL: A+B, 2: SPLIT: B/A
+    splitLearn: false,
     scale: 0,
     ton: 0,
     trans: 0,
@@ -244,14 +465,17 @@
     activeSound: 0
   };
 
+  const modeLabels = ["SINGLE", "DUAL: A+B", "SPLIT: B/A"];
   const vols = [100, 85, 70, 55];
   const tonNames = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "B", "H"];
+  const sharpIndices = new Set([1, 3, 6, 8, 10]); // C#, D#, F#, G#, B
 
   const tonContainer = document.getElementById("tonContainer");
   tonNames.forEach((name, idx) => {
     const btn = document.createElement("button");
     btn.id = "ton" + idx;
     btn.textContent = name;
+    btn.classList.add(sharpIndices.has(idx) ? "key-black" : "key-white");
     if (idx === 0) btn.classList.add("active");
     btn.onclick = () => setTon(idx);
     tonContainer.appendChild(btn);
@@ -303,22 +527,37 @@
     if (midiOutput) midiOutput.send([0xC0 + channel, prog]);
   }
 
+  function sendPanic() {
+    sendCC(123, 0);
+    if (midiOutput) {
+      midiOutput.send([0xB0, 123, 0]);
+      midiOutput.send([0xB1, 123, 0]);
+    }
+  }
+
   function toggleEditMode() {
     editMode = !editMode;
     const btn = document.getElementById("btnEditMode");
     btn.classList.toggle("active", editMode);
-    btn.textContent = editMode ? "EDIT: ON" : "EDIT";
+    btn.textContent = "⚙";
   }
 
   function openEditModal(globalIdx) {
     editingGlobalIdx = globalIdx;
     const bankLabel = globalIdx < 128 ? ("BANK A - " + (globalIdx + 1)) : ("BANK B - " + (globalIdx - 127));
-    document.getElementById("modalHeader").textContent = "Uredi tipku (" + bankLabel + ")";
-    const existing = savedButtons[globalIdx] || {};
+    document.getElementById("modalHeader").textContent = "Uredi (" + bankLabel + ")";
+    const existing = savedButtons[globalIdx];
+    const hasMem = Boolean(existing && existing.name);
+
+    const memBadge = document.getElementById("memBadge");
+    memBadge.textContent = hasMem ? "★ MEM" : "☆ PRAZNO";
+    memBadge.classList.toggle("saved", hasMem);
+    document.getElementById("btnClearMem").style.display = hasMem ? "flex" : "none";
+
     const fallback = defaultNames[globalIdx] || ((globalIdx < 128 ? "A-" : "B-") + ((globalIdx % 128) + 1));
-    document.getElementById("editNameInput").value = existing.name || fallback;
-    pickColor(existing.color || "c-default");
-    pickSize(existing.size || "sz-m");
+    document.getElementById("editNameInput").value = (existing && existing.name) || fallback;
+    pickColor((existing && existing.color) || "c-default");
+    pickSize((existing && existing.size) || "sz-m");
     document.getElementById("editModal").classList.add("open");
   }
 
@@ -347,6 +586,15 @@
       color: tempColor,
       size: tempSize
     };
+    try {
+      localStorage.setItem("lm_remote_buttons_v1", JSON.stringify(savedButtons));
+    } catch (e) {}
+    closeEditModal();
+    renderSounds();
+  }
+
+  function clearButtonEdit() {
+    delete savedButtons[editingGlobalIdx];
     try {
       localStorage.setItem("lm_remote_buttons_v1", JSON.stringify(savedButtons));
     } catch (e) {}
@@ -401,12 +649,22 @@
     for (let i = 0; i < 4; i++) document.getElementById("sc" + i).textContent = labels[i];
   }
 
-  function toggleDual() {
-    state.dual = !state.dual;
+  function cycleMode() {
+    state.modeIdx = (state.modeIdx + 1) % 3;
     sendCC(26);
     const btn = document.getElementById("btnDual");
-    btn.textContent = state.dual ? "DUAL: A+B" : "SINGLE";
-    btn.classList.toggle("active", state.dual);
+    btn.textContent = modeLabels[state.modeIdx];
+    btn.classList.remove("mode-dual", "mode-split");
+    if (state.modeIdx === 1) btn.classList.add("mode-dual");
+    if (state.modeIdx === 2) btn.classList.add("mode-split");
+  }
+
+  function toggleSplit() {
+    state.splitLearn = !state.splitLearn;
+    sendCC(45);
+    const btn = document.getElementById("btnSplit");
+    btn.classList.toggle("active", state.splitLearn);
+    btn.textContent = state.splitLearn ? "SPLIT:ON" : "SPLIT";
   }
 
   function setScale(idx) {
