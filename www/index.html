@@ -13,8 +13,8 @@
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    padding: 6px;
-    gap: 6px;
+    padding: 5px;
+    gap: 5px;
   }
   .panel {
     background: #161b22;
@@ -27,18 +27,18 @@
     justify-content: space-between;
     align-items: center;
     gap: 4px;
+    flex-wrap: wrap;
   }
   .brand-wrap {
     display: flex;
     flex-direction: column;
     line-height: 1.05;
-    min-width: 0;
   }
   .title {
     font-weight: 800;
-    font-size: 12px;
+    font-size: 13px;
     color: #58a6ff;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.2px;
     white-space: nowrap;
   }
   .subtitle {
@@ -52,15 +52,20 @@
     display: flex;
     align-items: center;
     gap: 4px;
+    margin-left: auto;
+  }
+  .midi-row {
+    width: 100%;
+    margin-top: 4px;
   }
   .midi-select {
+    width: 100%;
     background: #0d1117;
     color: #e6edf3;
     border: 1px solid #30363d;
     border-radius: 6px;
-    padding: 4px 3px;
-    font-size: 10px;
-    max-width: 96px;
+    padding: 4px 6px;
+    font-size: 11px;
   }
   button {
     border: 1px solid #30363d;
@@ -74,17 +79,17 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    word-break: break-word;
+    white-space: nowrap;
   }
   button:active { transform: scale(0.96); }
 
-  /* KOMPAKTNE GORNJE TIPKE */
+  /* KOMPAKTNE GORNJE TIPKE (UVIJEK HORIZONTALNO) */
   .btn-panic {
     background: #21262d;
     border-color: #484f58;
     color: #f85149;
-    padding: 5px 6px;
-    font-size: 9px;
+    padding: 5px 7px;
+    font-size: 10px;
     letter-spacing: 0.3px;
   }
   .btn-panic:active { background: #da3633; color: #fff; }
@@ -92,7 +97,7 @@
     background: #1f6feb;
     border-color: #388bfd;
     color: #fff;
-    padding: 5px 7px;
+    padding: 5px 8px;
     font-size: 10px;
   }
   .btn-connect.connected { background: #238636; border-color: #2ea043; }
@@ -100,7 +105,7 @@
     background: #30363d;
     border-color: #484f58;
     color: #e6edf3;
-    padding: 4px 7px;
+    padding: 4px 8px;
     font-size: 14px;
     line-height: 1;
   }
@@ -115,12 +120,13 @@
   .grid-pitch {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
+    gap: 3px;
     margin-top: 5px;
   }
   .grid-pitch button {
     padding: 6px 1px;
-    font-size: 10px;
+    font-size: 9.5px;
+    letter-spacing: -0.2px;
   }
   .btn-split.active {
     background: #8957e5;
@@ -133,11 +139,11 @@
   .grid-main {
     display: grid;
     grid-template-columns: 1.35fr 0.95fr 1.25fr;
-    gap: 6px;
+    gap: 5px;
   }
   .grid-main button {
-    padding: 15px 4px;
-    font-size: 14px;
+    padding: 13px 4px;
+    font-size: 13px;
   }
   .btn-terce.active {
     background: #da3633;
@@ -165,11 +171,11 @@
   .grid-scales {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 5px;
+    gap: 4px;
     margin-top: 5px;
   }
   .grid-scales button {
-    padding: 8px 2px;
+    padding: 7px 2px;
     font-size: 11px;
   }
   .grid-scales button.active {
@@ -182,11 +188,11 @@
   .grid-tons {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    gap: 5px;
-    margin-top: 6px;
+    gap: 4px;
+    margin-top: 5px;
   }
   .grid-tons button {
-    padding: 12px 2px;
+    padding: 11px 2px;
     font-size: 15px;
     font-weight: 800;
   }
@@ -231,7 +237,7 @@
     margin-bottom: 5px;
   }
   .page-tabs button {
-    padding: 6px 2px;
+    padding: 5px 2px;
     font-size: 10px;
   }
   .page-tabs button.active {
@@ -240,7 +246,7 @@
     color: #fff;
   }
 
-  /* PRIMARNE TIPKE ZVUKOVA / BOJA (VIŠE PROSTORA) */
+  /* PRIMARNE TIPKE ZVUKOVA / BOJA (VIŠE PROSTORA I ČITLJIV TEKST) */
   .sounds-panel {
     flex: 1;
     display: flex;
@@ -251,16 +257,29 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     grid-template-rows: repeat(8, 1fr);
-    gap: 5px;
+    gap: 4px;
   }
   .grid-sounds button {
-    padding: 8px 3px;
+    padding: 4px 2px;
     font-size: 11px;
     line-height: 1.15;
-    min-height: 48px;
+    min-height: 44px;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+    overflow: hidden;
   }
   .grid-sounds button.active {
     box-shadow: inset 0 0 0 2px #ffffff, 0 0 10px rgba(255,255,255,0.45);
+  }
+
+  /* PRILAGODBA ZA UŽE EKRANE (NOKIA 8 I SL.) */
+  @media (max-width: 390px) {
+    .grid-pitch button { font-size: 8.5px; padding: 6px 0; }
+    .grid-main button { font-size: 12px; padding: 11px 2px; }
+    .grid-sounds button { min-height: 40px; }
+    .sz-m { font-size: 10.5px !important; }
+    .sz-l { font-size: 12px !important; }
   }
 
   /* BOJE TIPKI */
@@ -272,9 +291,9 @@
   .c-purple  { background: #3b2363; border-color: #a371f7; color: #ffffff; }
 
   /* VELIČINE TEKSTA */
-  .sz-s { font-size: 10px !important; }
-  .sz-m { font-size: 12px !important; }
-  .sz-l { font-size: 14px !important; }
+  .sz-s { font-size: 9.5px !important; }
+  .sz-m { font-size: 11.5px !important; }
+  .sz-l { font-size: 13.5px !important; }
 
   /* MODALNI PROZOR ZA UREĐIVANJE TIPKE */
   .modal-bg {
@@ -342,10 +361,12 @@
         <div class="subtitle">Laky</div>
       </div>
       <div class="top-controls">
-        <select id="midiOutSelect" class="midi-select"><option>Nema MIDI</option></select>
         <button id="btnPanic" class="btn-panic" onclick="sendPanic()" title="All Notes Off (CC 123)">PANIC</button>
         <button id="btnEditMode" class="btn-edit" onclick="toggleEditMode()" title="Uredi tipke">⚙</button>
         <button id="btnConnect" class="btn-connect" onclick="initMIDI()">MIDI</button>
+      </div>
+      <div class="midi-row">
+        <select id="midiOutSelect" class="midi-select"><option>Nema MIDI</option></select>
       </div>
     </div>
     <div class="grid-pitch">
